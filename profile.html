@@ -20,99 +20,139 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
-    <section class="container my-5">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="subjects.html">Subjects</a></li>
+        <li class="nav-item"><a class="nav-link" href="quizzes.html">Quizzes</a></li>
+        <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+  <div class="row g-4">
+    <div class="col-12">
       <h2 class="text-primary">Your Profile</h2>
       <p class="lead">View your account information below.</p>
+    </div>
 
-      <div class="card shadow-sm" style="max-width:560px;">
+    <div class="col-12 col-md-4">
+      <div class="card shadow-sm text-center">
         <div class="card-body">
-          <div class="d-flex align-items-center mb-3">
-            <img id="profileImage" src="#" class="rounded-circle img-fluid" alt="User Profile" style="width:64px;height:64px;object-fit:cover;">
-            <div class="ms-3">
-              <h5 id="profileName" class="mb-0">User</h5>
-              <p id="profileEmail" class="mb-0 text-muted">user@example.com</p>
-            </div>
+          <img id="profileImage" src="images/EduNex Logo.png" alt="User profile" class="rounded-circle mb-3" style="width:96px;height:96px;object-fit:cover;">
+          <h5 id="profileName" class="card-title mb-0">Guest</h5>
+          <p id="profileEmail" class="text-muted small mb-3">Not signed in</p>
+
+          <div id="notLoggedIn" class="alert alert-warning d-none small">
+            You are not signed in. <a href="login.html" class="alert-link">Sign in</a> or <a href="signup.html" class="alert-link">create an account</a>.
           </div>
 
-          <div id="notLoggedIn" class="alert alert-warning d-none">
-            You are not signed in. <a href="login.html" class="alert-link">Sign in</a> or <a href="signup.html" class="alert-link">create an account</a> to view your profile.
-          </div>
-
-          <div class="d-flex gap-2" id="profileActions">
+          <div id="profileActions" class="d-flex justify-content-center gap-2">
             <a href="index.html" class="btn btn-secondary">Back to Home</a>
             <button id="logoutBtn" class="btn btn-outline-danger">Log out</button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <script>
-      // Populate profile from sessionStorage, or show not-logged-in state
-      (function(){
-        var logged = false;
-        try {
-          logged = !!sessionStorage.getItem('edunex_logged_in');
-        } catch (e) { logged = false; }
-
-        var nameEl = document.getElementById('profileName');
-        var emailEl = document.getElementById('profileEmail');
-        var imgEl = document.getElementById('profileImage');
-        var notLogged = document.getElementById('notLoggedIn');
-        var actions = document.getElementById('profileActions');
-
-        if (!logged) {
-          // hide profile info and show message
-          if (notLogged) notLogged.classList.remove('d-none');
-          if (actions) actions.classList.add('d-none');
-          if (nameEl) nameEl.textContent = 'Guest';
-          if (emailEl) emailEl.textContent = '';
-          if (imgEl) imgEl.src = 'images/EduNex Logo.png';
-        } else {
-          // populate
-          var name = '';
-          var email = '';
-          try {
-            name = sessionStorage.getItem('edunex_user_name') || '';
-            email = sessionStorage.getItem('edunex_user_email') || '';
-          } catch (e) { name=''; email=''; }
-
-          if (nameEl) nameEl.textContent = name || 'User';
-          if (emailEl) emailEl.textContent = email || '';
-          if (imgEl) {
-            // use initials avatar placeholder (data URL) or logo fallback
-            imgEl.src = 'images/EduNex Logo.png';
-          }
-          if (notLogged) notLogged.classList.add('d-none');
-        }
-
-        // Logout clears session flag and returns to home
-        var logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
-          logoutBtn.addEventListener('click', function(){
-            try { sessionStorage.removeItem('edunex_logged_in'); sessionStorage.removeItem('edunex_user_email'); sessionStorage.removeItem('edunex_user_name'); } catch(e){}
-            window.location.href = 'index.html';
-          });
-        }
-      })();
-    </script>
-    <div class="row g-3">
-      <div class="col-md-3 text-center">
-        <img src="#" class="rounded-circle img-fluid" alt="User Profile">
-      </div>
-      <div class="col-md-9">
-        <h4>Kartik Sharma</h4>
-        <p><strong>Email:</strong> kartiksharma@gmail.com</p>
-        <p><strong>Quizzes Completed:</strong> 5</p>
-        <p><strong>Achievements Earned:</strong> 3</p>
-        <button class="btn btn-primary">Edit Profile</button>
+    <div class="col-12 col-md-8">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h4 class="mb-3" id="displayName">Guest</h4>
+          <p class="mb-2"><strong>Email:</strong> <span id="displayEmail">-</span></p>
+          <p class="mb-2"><strong>Quizzes Completed:</strong> <span id="quizzesCompleted">0</span></p>
+          <p class="mb-3"><strong>Achievements Earned:</strong> <span id="achievementsCount">0</span></p>
+          <div>
+            <a href="edit-profile.html" class="btn btn-primary me-2">Edit Profile</a>
+            <a href="quizzes.html" class="btn btn-outline-secondary">My Quizzes</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</section>
 
-<div class="container text-center my-4">
-  <a href="index.html" class="btn btn-secondary">Back to Home</a>
-</div>
+  <div class="text-center my-4 d-md-none">
+    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+  </div>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    var logged = false;
+    try { logged = sessionStorage.getItem('edunex_logged_in') === 'true' || sessionStorage.getItem('edunex_logged_in') === '1' || !!sessionStorage.getItem('edunex_user_email'); } catch(e){ logged = false; }
+
+    var name = '';
+    var email = '';
+    try {
+      name = sessionStorage.getItem('edunex_user_name') || '';
+      email = sessionStorage.getItem('edunex_user_email') || '';
+    } catch(e){ name=''; email=''; }
+
+    // try to recover name from local users map if email exists but name missing
+    if (!name && email) {
+      try {
+        var usersJson = localStorage.getItem('edunex_users');
+        if (usersJson) {
+          var users = JSON.parse(usersJson);
+          if (users && users[email]) name = users[email];
+        }
+      } catch(e) { /* ignore */ }
+    }
+
+    var profileName = document.getElementById('profileName');
+    var profileEmail = document.getElementById('profileEmail');
+    var displayName = document.getElementById('displayName');
+    var displayEmail = document.getElementById('displayEmail');
+    var notLoggedEl = document.getElementById('notLoggedIn');
+    var profileActions = document.getElementById('profileActions');
+    var img = document.getElementById('profileImage');
+
+    if (!logged) {
+      // show guest view
+      if (profileName) profileName.textContent = 'Guest';
+      if (profileEmail) profileEmail.textContent = 'Not signed in';
+      if (displayName) displayName.textContent = 'Guest';
+      if (displayEmail) displayEmail.textContent = '-';
+      if (notLoggedEl) notLoggedEl.classList.remove('d-none');
+      if (profileActions) profileActions.querySelector('#logoutBtn')?.setAttribute('disabled','disabled');
+      if (img) img.src = 'images/EduNex Logo.png';
+    } else {
+      if (name) {
+        if (profileName) profileName.textContent = name;
+        if (displayName) displayName.textContent = name;
+      }
+      if (email) {
+        if (profileEmail) profileEmail.textContent = email;
+        if (displayEmail) displayEmail.textContent = email;
+      }
+      if (notLoggedEl) notLoggedEl.classList.add('d-none');
+      if (profileActions) profileActions.querySelector('#logoutBtn')?.removeAttribute('disabled');
+      if (img) img.src = 'images/EduNex Logo.png';
+    }
+
+    // show quiz/achievement counts if present in storage (demo data)
+    try {
+      var q = parseInt(sessionStorage.getItem('edunex_quizzes_completed') || '0',10) || 0;
+      var a = parseInt(sessionStorage.getItem('edunex_achievements') || '0',10) || 0;
+      document.getElementById('quizzesCompleted').textContent = q;
+      document.getElementById('achievementsCount').textContent = a;
+    } catch(e){ }
+
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(){
+        try {
+          sessionStorage.removeItem('edunex_logged_in');
+          sessionStorage.removeItem('edunex_user_email');
+          sessionStorage.removeItem('edunex_user_name');
+        } catch(e) {}
+        window.location.href = 'index.html';
+      });
+    }
+  });
+</script>
 
 <!-- Footer -->
 <footer class="bg-dark text-white text-center py-3 mt-5">

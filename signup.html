@@ -102,9 +102,12 @@
   var forms = document.querySelectorAll('form')
   Array.prototype.slice.call(forms).forEach(function (form) {
     form.addEventListener('submit', function (event) {
+      // First do built-in validity checks
       if (!form.checkValidity()) {
         event.preventDefault()
         event.stopPropagation()
+        form.classList.add('was-validated')
+        return;
       }
 
       // Simple password match check
@@ -115,11 +118,16 @@
         form.classList.add('was-validated');
         event.preventDefault();
         event.stopPropagation();
+        return;
       } else if (cpw) {
         cpw.setCustomValidity('');
       }
 
-      form.classList.add('was-validated')
+      // If we reach here the form is valid and passwords match.
+      // Simulate account creation and redirect to home page.
+      event.preventDefault();
+      event.stopPropagation();
+      window.location.href = 'index.html';
     }, false)
   })
 })()

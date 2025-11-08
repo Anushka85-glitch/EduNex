@@ -149,7 +149,14 @@
   // Show the auth choice modal on page load
   document.addEventListener('DOMContentLoaded', function () {
     var modalEl = document.getElementById('authChoiceModal');
-    if (modalEl) {
+    // Only show modal when user is not already authenticated in this session
+    var skip = false;
+    try {
+      skip = !!sessionStorage.getItem('edunex_logged_in');
+    } catch (e) {
+      skip = false;
+    }
+    if (!skip && modalEl) {
       var authModal = new bootstrap.Modal(modalEl);
       authModal.show();
     }

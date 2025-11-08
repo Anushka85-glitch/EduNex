@@ -95,9 +95,14 @@
         return;
       }
 
-      // If form is valid, simulate successful login and redirect to home
+      // If form is valid, simulate successful login, set session flag and redirect to home
       event.preventDefault();
       event.stopPropagation();
+      try {
+        sessionStorage.setItem('edunex_logged_in', 'true');
+      } catch (e) {
+        /* sessionStorage may be unavailable in some privacy modes; ignore */
+      }
       // Optionally, you could set a small delay or show a spinner here
       window.location.href = 'index.html';
     }, false)

@@ -124,9 +124,14 @@
       }
 
       // If we reach here the form is valid and passwords match.
-      // Simulate account creation and redirect to home page.
+      // Simulate account creation: set session flag and redirect to home page.
       event.preventDefault();
       event.stopPropagation();
+      try {
+        sessionStorage.setItem('edunex_logged_in', 'true');
+      } catch (e) {
+        /* ignore sessionStorage errors */
+      }
       window.location.href = 'index.html';
     }, false)
   })

@@ -100,6 +100,27 @@
       event.stopPropagation();
       try {
         sessionStorage.setItem('edunex_logged_in', 'true');
+        // save email to session and try to resolve a friendly name from stored users
+        var emailInput = document.getElementById('email');
+        var emailVal = emailInput ? emailInput.value : '';
+        sessionStorage.setItem('edunex_user_email', emailVal);
+        var name = '';
+        try {
+          var usersRaw = localStorage.getItem('edunex_users');
+          if (usersRaw) {
+            var users = JSON.parse(usersRaw);
+            if (users && users[emailVal]) {
+              name = users[emailVal];
+            }
+          }
+        } catch (e) {
+          /* ignore localStorage parse errors */
+        }
+        if (!name) {
+          // fallback to local part of email
+          name = (emailVal && emailVal.indexOf('@')>0) ? emailVal.split('@')[0] : 'User';
+        }
+        sessionStorage.setItem('edunex_user_name', name);
       } catch (e) {
         /* sessionStorage may be unavailable in some privacy modes; ignore */
       }

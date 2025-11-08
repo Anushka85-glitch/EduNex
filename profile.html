@@ -20,24 +20,81 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="subjects.html">Subjects</a></li>
-        <!-- <li class="nav-item"><a class="nav-link" href="lessons.html">Lessons</a></li> -->
-        <li class="nav-item"><a class="nav-link" href="quizzes.html">Quizzes</a></li>
-        <li class="nav-item"><a class="nav-link" href="achievements.html">Achievements</a></li>
-        <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
-        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
+    <section class="container my-5">
+      <h2 class="text-primary">Your Profile</h2>
+      <p class="lead">View your account information below.</p>
 
-<!-- Profile Section -->
-<section class="container my-5">
-  <h2 class="mb-4">Your Profile</h2>
+      <div class="card shadow-sm" style="max-width:560px;">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <img id="profileImage" src="#" class="rounded-circle img-fluid" alt="User Profile" style="width:64px;height:64px;object-fit:cover;">
+            <div class="ms-3">
+              <h5 id="profileName" class="mb-0">User</h5>
+              <p id="profileEmail" class="mb-0 text-muted">user@example.com</p>
+            </div>
+          </div>
 
-  <div class="card shadow-sm p-4">
+          <div id="notLoggedIn" class="alert alert-warning d-none">
+            You are not signed in. <a href="login.html" class="alert-link">Sign in</a> or <a href="signup.html" class="alert-link">create an account</a> to view your profile.
+          </div>
+
+          <div class="d-flex gap-2" id="profileActions">
+            <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            <button id="logoutBtn" class="btn btn-outline-danger">Log out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Populate profile from sessionStorage, or show not-logged-in state
+      (function(){
+        var logged = false;
+        try {
+          logged = !!sessionStorage.getItem('edunex_logged_in');
+        } catch (e) { logged = false; }
+
+        var nameEl = document.getElementById('profileName');
+        var emailEl = document.getElementById('profileEmail');
+        var imgEl = document.getElementById('profileImage');
+        var notLogged = document.getElementById('notLoggedIn');
+        var actions = document.getElementById('profileActions');
+
+        if (!logged) {
+          // hide profile info and show message
+          if (notLogged) notLogged.classList.remove('d-none');
+          if (actions) actions.classList.add('d-none');
+          if (nameEl) nameEl.textContent = 'Guest';
+          if (emailEl) emailEl.textContent = '';
+          if (imgEl) imgEl.src = 'images/EduNex Logo.png';
+        } else {
+          // populate
+          var name = '';
+          var email = '';
+          try {
+            name = sessionStorage.getItem('edunex_user_name') || '';
+            email = sessionStorage.getItem('edunex_user_email') || '';
+          } catch (e) { name=''; email=''; }
+
+          if (nameEl) nameEl.textContent = name || 'User';
+          if (emailEl) emailEl.textContent = email || '';
+          if (imgEl) {
+            // use initials avatar placeholder (data URL) or logo fallback
+            imgEl.src = 'images/EduNex Logo.png';
+          }
+          if (notLogged) notLogged.classList.add('d-none');
+        }
+
+        // Logout clears session flag and returns to home
+        var logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', function(){
+            try { sessionStorage.removeItem('edunex_logged_in'); sessionStorage.removeItem('edunex_user_email'); sessionStorage.removeItem('edunex_user_name'); } catch(e){}
+            window.location.href = 'index.html';
+          });
+        }
+      })();
+    </script>
     <div class="row g-3">
       <div class="col-md-3 text-center">
         <img src="#" class="rounded-circle img-fluid" alt="User Profile">

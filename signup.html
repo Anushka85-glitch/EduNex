@@ -128,7 +128,21 @@
       event.preventDefault();
       event.stopPropagation();
       try {
+        // persist registered users in localStorage so login can find the name later
+        var emailVal = document.getElementById('email') ? document.getElementById('email').value : '';
+        var nameVal = document.getElementById('name') ? document.getElementById('name').value : '';
+        try {
+          var usersRaw = localStorage.getItem('edunex_users');
+          var users = usersRaw ? JSON.parse(usersRaw) : {};
+          users[emailVal] = nameVal || users[emailVal] || '';
+          localStorage.setItem('edunex_users', JSON.stringify(users));
+        } catch (e) {
+          /* ignore localStorage write errors */
+        }
+
         sessionStorage.setItem('edunex_logged_in', 'true');
+        sessionStorage.setItem('edunex_user_email', emailVal);
+        sessionStorage.setItem('edunex_user_name', nameVal || (emailVal.indexOf('@')>0 ? emailVal.split('@')[0] : 'User'));
       } catch (e) {
         /* ignore sessionStorage errors */
       }

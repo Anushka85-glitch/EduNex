@@ -1,0 +1,75 @@
+/* EduNex custom styles
+   - Small, safe responsive tweaks for navbar logo, spacing, and cards
+   - Non-intrusive; relies on Bootstrap utilities where possible
+*/
+
+/* Basic body tweaks */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height: 1.5;
+}
+
+/* Navbar brand logo sizing (keeps text next to it for accessibility) */
+.navbar-brand img {
+  height: 34px; /* default visual size */
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+  transition: height 0.15s ease-in-out;
+}
+
+/* Slight spacing and alignment safety */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Reduce logo on very small screens to save space */
+@media (max-width: 576px) {
+  .navbar-brand img {
+    height: 26px;
+  }
+  .navbar-brand {
+    gap: 0.35rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Make all images responsive if not already */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Cards spacing and readable text on small screens */
+.card {
+  border-radius: 0.5rem;
+}
+.card .card-body p {
+  margin-bottom: 0.6rem;
+}
+
+/* Lesson cards: ensure consistent look on narrow screens */
+.lesson-card h5 {
+  font-size: 1.05rem;
+}
+@media (max-width: 576px) {
+  .lesson-card .card-body {
+    padding: 0.9rem;
+  }
+  .lesson-card h5 {
+    font-size: 1rem;
+  }
+}
+
+/* Small utility to slightly increase tappable area for links/buttons */
+.btn {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+/* Footer fix to sit nicely at bottom spacing */
+footer {
+  font-size: 0.95rem;
+}
